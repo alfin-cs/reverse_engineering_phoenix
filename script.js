@@ -1,27 +1,112 @@
-// ================= NAVBAR INTERACTIONS =================
-const shopBtn = document.getElementById('shop-dropdown-btn');
-const shopMenu = document.getElementById('shop-dropdown-menu');
-const shopChevron = document.getElementById('shop-chevron');
+// ================= NEXORA NAVBAR INTERACTIONS =================
+function openShopDropdown() {
+  try {
+    const header = document.getElementById('mainNavbarHeader');
+    const menu = document.getElementById('shopDropdownMenu');
+    const chevron = document.getElementById('shopChevron');
+    const btn = document.getElementById('shopMenuBtn');
 
-shopBtn.addEventListener('click', (e) => {
-  e.stopPropagation();
-  const isHidden = shopMenu.classList.toggle('hidden');
-  shopBtn.setAttribute('aria-expanded', String(!isHidden));
-  shopChevron.classList.toggle('rotate', !isHidden);
+    if (header) header.classList.add('shop-bar-inverted');
+    if (menu) menu.classList.remove('hidden');
+    if (chevron) chevron.classList.add('rotate-180');
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+  } catch (err) {
+    console.error('Failed to open Shop dropdown:', err);
+  }
+}
+
+function closeShopDropdown() {
+  try {
+    const header = document.getElementById('mainNavbarHeader');
+    const menu = document.getElementById('shopDropdownMenu');
+    const chevron = document.getElementById('shopChevron');
+    const btn = document.getElementById('shopMenuBtn');
+
+    if (header) header.classList.remove('shop-bar-inverted');
+    if (menu) menu.classList.add('hidden');
+    if (chevron) chevron.classList.remove('rotate-180');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  } catch (err) {
+    console.error('Failed to close Shop dropdown:', err);
+  }
+}
+
+function toggleShopDropdown() {
+  const menu = document.getElementById('shopDropdownMenu');
+  if (!menu) return;
+
+  if (menu.classList.contains('hidden')) {
+    openShopDropdown();
+  } else {
+    closeShopDropdown();
+  }
+}
+
+document.addEventListener('click', (event) => {
+  const container = document.getElementById('shopDropdownContainer');
+  if (container && !container.contains(event.target)) {
+    closeShopDropdown();
+  }
 });
 
-document.addEventListener('click', () => {
-  shopMenu.classList.add('hidden');
-  shopBtn.setAttribute('aria-expanded', 'false');
-  shopChevron.classList.remove('rotate');
-});
+function handleSearchInput(val) {
+  const clearBtn = document.getElementById('clearSearchBtn');
+  if (clearBtn) {
+    clearBtn.classList.toggle('hidden', val.trim().length === 0);
+  }
+  if (typeof window.onNexoraSearch === 'function') {
+    window.onNexoraSearch(val);
+  }
+}
 
-const mobileBtn = document.getElementById('mobile-menu-btn');
-const mobileMenu = document.getElementById('mobile-menu');
+function clearSearch() {
+  const input = document.getElementById('globalSearchInput');
+  if (!input) return;
 
-mobileBtn.addEventListener('click', () => {
-  mobileMenu.classList.toggle('hidden');
-});
+  input.value = '';
+  handleSearchInput('');
+  input.focus();
+}
+
+function selectCategory(category) {
+  closeShopDropdown();
+  const matchIdx = categories.findIndex(
+    (c) => c.category.toLowerCase() === category.toLowerCase()
+  );
+  if (matchIdx !== -1) {
+    goToIndex(matchIdx);
+  }
+  if (typeof window.onNexoraSelectCategory === 'function') {
+    window.onNexoraSelectCategory(category);
+  }
+}
+
+function filterByTag(tag) {
+  closeShopDropdown();
+  if (typeof window.onNexoraFilterTag === 'function') {
+    window.onNexoraFilterTag(tag);
+  }
+}
+
+function resetNavbarFilters() {
+  closeShopDropdown();
+  goToIndex(0);
+  if (typeof window.onNexoraResetFilters === 'function') {
+    window.onNexoraResetFilters();
+  }
+}
+
+function openDrawer(type) {
+  if (typeof window.onNexoraOpenDrawer === 'function') {
+    window.onNexoraOpenDrawer(type);
+  }
+}
+
+function openSignInModal() {
+  if (typeof window.onNexoraOpenSignIn === 'function') {
+    window.onNexoraOpenSignIn();
+  }
+}
 
 // ================= ALIGN CAROUSEL WITH "OFFERS" =================
 const offersLink = document.getElementById('nav-offers-link');
@@ -50,6 +135,104 @@ function alignCarouselToOffers() {
 window.addEventListener('resize', alignCarouselToOffers);
 window.addEventListener('DOMContentLoaded', alignCarouselToOffers);
 alignCarouselToOffers();
+
+// ================= TWO-ROW MARQUEE POPULATION =================
+const perkSentences = [
+  'no-cost EMI on cards',
+  'ships in 24 hours',
+  '7-day replacement',
+  'Genuine serial numbers',
+  'Free express delivery over 50000'
+];
+
+function buildMarqueeGroup() {
+  const group = document.createElement('div');
+  group.className = 'marquee-group';
+
+  perkSentences.forEach((sentence) => {
+    const span = document.createElement('span');
+    span.className = 'marquee-item';
+    span.textContent = sentence;
+    group.appendChild(span);
+
+    const dot = document.createElement('span');
+    dot.className = 'marquee-dot';
+    dot.setAttribute('aria-hidden', 'true');
+    group.appendChild(dot);
+  });
+
+  return group;
+}
+
+const topTrack = document.getElementById('marquee-track-top');
+const bottomTrack = document.getElementById('marquee-track-bottom');
+
+if (topTrack && bottomTrack) {
+  for (let i = 0; i < 4; i++) {
+    topTrack.appendChild(buildMarqueeGroup());
+    bottomTrack.appendChild(buildMarqueeGroup());
+  }
+}
+
+// ================= TEXT SCROLL HIGHLIGHT SETUP =================
+const highlightCopyEl = document.getElementById('scroll-highlight-copy');
+let highlightWordSpans = [];
+
+if (highlightCopyEl) {
+  const rawText = highlightCopyEl.textContent.trim();
+  const tokens = rawText.split(/\s+/);
+  highlightCopyEl.innerHTML = tokens
+    .map((token) => `<span class="scroll-word">${token}</span>`)
+    .join(' ');
+  highlightWordSpans = Array.from(highlightCopyEl.querySelectorAll('.scroll-word'));
+}
+
+// ================= SCROLL PROGRESS: HERO TEXT FADES, CARDS SHRINK & TEXT HIGHLIGHTS =================
+const heroSection = document.querySelector('.hero-section');
+const heroScrollText = document.getElementById('hero-scroll-text');
+const countdownStripEl = document.getElementById('countdown-strip');
+
+let scrollCardScale = 1;
+
+function updateScrollEffects() {
+  if (heroSection) {
+    const rect = heroSection.getBoundingClientRect();
+    const scrollableDistance = Math.max(1, heroSection.offsetHeight * 0.65);
+    const scrolled = Math.min(scrollableDistance, Math.max(0, -rect.top));
+    const progress = scrolled / scrollableDistance;
+
+    const textOpacity = Math.max(0, 1 - progress * 1.45);
+    const textShiftY = -progress * 28;
+    if (heroScrollText) {
+      heroScrollText.style.opacity = textOpacity.toFixed(3);
+      heroScrollText.style.transform = `translate3d(0, ${textShiftY.toFixed(1)}px, 0)`;
+    }
+
+    if (countdownStripEl) {
+      countdownStripEl.style.opacity = Math.max(0.15, 1 - progress * 0.85).toFixed(3);
+    }
+
+    scrollCardScale = Math.max(0.62, 1 - progress * 0.35);
+  }
+
+  if (highlightCopyEl && highlightWordSpans.length > 0) {
+    const copyRect = highlightCopyEl.getBoundingClientRect();
+    const viewportH = window.innerHeight;
+    const startPoint = viewportH * 0.85;
+    const endPoint = viewportH * 0.3;
+    const rawProgress = (startPoint - copyRect.top) / Math.max(1, startPoint - endPoint);
+    const clampedProgress = Math.max(0, Math.min(1, rawProgress));
+    const litCount = Math.round(clampedProgress * highlightWordSpans.length);
+
+    highlightWordSpans.forEach((wordSpan, idx) => {
+      wordSpan.classList.toggle('is-lit', idx < litCount);
+    });
+  }
+}
+
+window.addEventListener('scroll', updateScrollEffects, { passive: true });
+window.addEventListener('resize', updateScrollEffects);
+updateScrollEffects();
 
 // ================= 6-CARD 3D ORBITAL REEL CAROUSEL (8s CYCLE) =================
 const categories = [
@@ -141,6 +324,7 @@ const categories = [
 
 const stage = document.getElementById('orbital-stage');
 const ring = document.getElementById('orbital-ring');
+const countdownStrip = document.getElementById('countdown-strip');
 const heroTextBlock = document.getElementById('hero-text-block');
 const heroIndex = document.getElementById('hero-index');
 const heroCategory = document.getElementById('hero-category');
@@ -149,18 +333,32 @@ const heroTitleBottom = document.getElementById('hero-title-bottom');
 const heroSubtitle = document.getElementById('hero-subtitle');
 const heroPrimaryBtn = document.getElementById('hero-primary-btn').querySelector('span');
 
-const cycleProgressFill = document.getElementById('cycle-progress-fill');
-const cycleCurrentNum = document.getElementById('cycle-current-num');
-const cycleCurrentName = document.getElementById('cycle-current-name');
-const cycleNextNum = document.getElementById('cycle-next-num');
-const cycleNextName = document.getElementById('cycle-next-name');
-const cycleNextBtn = document.getElementById('cycle-next-btn');
-
 const totalCards = categories.length;
-const angleStep = 360 / totalCards; // 60deg per card
+const angleStep = 360 / totalCards;
 const radius = 360;
 const forwardPushZ = 95;
-const CYCLE_DURATION_MS = 8000; // 8 seconds per card
+const CYCLE_DURATION_MS = 8000;
+
+const countdownSlots = categories.map((item, i) => {
+  const slot = document.createElement('button');
+  slot.type = 'button';
+  slot.className = 'countdown-slot';
+  slot.innerHTML = `
+    <div class="countdown-bar-bg">
+      <div class="countdown-bar-fill"></div>
+    </div>
+    <div class="countdown-meta">
+      <span class="countdown-num">${item.num}</span>
+      <span class="countdown-label">${item.category}</span>
+    </div>
+  `;
+  slot.addEventListener('click', () => goToIndex(i));
+  countdownStrip.appendChild(slot);
+  return {
+    slot,
+    barFill: slot.querySelector('.countdown-bar-fill')
+  };
+});
 
 const cardElements = categories.map((item, i) => {
   const card = document.createElement('div');
@@ -199,10 +397,16 @@ let lastTimestamp = performance.now();
 
 function applyCategoryTheme(index) {
   const data = categories[index];
-  const nextData = categories[(index + 1) % totalCards];
 
   document.documentElement.style.setProperty('--active-color', data.accent);
   document.documentElement.style.setProperty('--active-glow', data.glow);
+
+  countdownSlots.forEach((entry, idx) => {
+    entry.slot.classList.toggle('is-active', idx === index);
+    if (idx !== index) {
+      entry.barFill.style.width = '0%';
+    }
+  });
 
   heroTextBlock.classList.add('fade-swap');
   setTimeout(() => {
@@ -213,12 +417,6 @@ function applyCategoryTheme(index) {
     heroTitleBottom.textContent = data.titleBottom;
     heroSubtitle.textContent = data.subtitle;
     heroPrimaryBtn.textContent = data.cta;
-
-    cycleCurrentNum.textContent = data.num;
-    cycleCurrentName.textContent = data.category;
-    cycleNextNum.textContent = nextData.num;
-    cycleNextName.textContent = nextData.category;
-
     heroTextBlock.classList.remove('fade-swap');
   }, 140);
 }
@@ -227,9 +425,11 @@ function goToIndex(index) {
   const normalized = ((index % totalCards) + totalCards) % totalCards;
   activeIndex = normalized;
   cycleElapsedMs = 0;
-  cycleProgressFill.style.width = '0%';
 
-  // Shortest angular step to bring normalized card to front (0deg)
+  countdownSlots.forEach((entry) => {
+    entry.barFill.style.width = '0%';
+  });
+
   const desired = -normalized * angleStep;
   const diff = ((desired - targetAngle + 540) % 360) - 180;
   targetAngle = targetAngle + diff;
@@ -238,18 +438,18 @@ function goToIndex(index) {
   applyCategoryTheme(activeIndex);
 }
 
-// Initialize theme on load
 applyCategoryTheme(0);
 
 function animateOrbit(now) {
   const dt = Math.min(100, now - lastTimestamp);
   lastTimestamp = now;
 
-  // Advance 8-second timer & progress bar when not dragging
   if (!isDragging) {
     cycleElapsedMs += dt;
     const progressPct = Math.min(100, (cycleElapsedMs / CYCLE_DURATION_MS) * 100);
-    cycleProgressFill.style.width = `${progressPct}%`;
+    if (countdownSlots[activeIndex]) {
+      countdownSlots[activeIndex].barFill.style.width = `${progressPct}%`;
+    }
 
     if (cycleElapsedMs >= CYCLE_DURATION_MS) {
       goToIndex(activeIndex + 1);
@@ -267,21 +467,20 @@ function animateOrbit(now) {
     const thetaDeg = currentAngle + i * angleStep;
     const thetaRad = (thetaDeg * Math.PI) / 180;
 
-    // Curve along orbital path + push forward toward viewer
     const x = Math.sin(thetaRad) * (radius * 1.28);
     const z = Math.cos(thetaRad) * radius - radius + forwardPushZ;
 
-    // Keep card text un-mirrored while giving subtle leftward tilt + gentle vertical bounce
     const faceTiltY = Math.max(-32, Math.min(32, Math.sin(thetaRad) * 32));
     const depthFactor = (Math.cos(thetaRad) + 1) / 2;
-    const scale = 0.78 + depthFactor * 0.24;
+    const scale = (0.78 + depthFactor * 0.24) * scrollCardScale;
     const opacity = 0.16 + Math.pow(depthFactor, 1.5) * 0.84;
 
-    // Gentle vertical bounce (no turning in place)
-    const bounceY = Math.sin(now * 0.0024 + i * 1.1) * 7;
-    const leftTiltZ = -6.5 + depthFactor * 2.0;
+    const rearLiftY = -(1 - depthFactor) * 14;
+    const bounceY = Math.sin(now * 0.0024 + i * 1.1) * 3;
+    const y = rearLiftY + bounceY;
+    const tiltDeg = -2;
 
-    card.style.transform = `translate3d(${x}px, ${bounceY}px, ${z}px) rotateY(${faceTiltY}deg) rotateZ(${leftTiltZ}deg) scale(${scale})`;
+    card.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateY(${faceTiltY}deg) rotateZ(${tiltDeg}deg) scale(${scale.toFixed(4)})`;
     card.style.opacity = opacity.toFixed(3);
     card.style.zIndex = Math.round(depthFactor * 100);
     card.classList.toggle('is-active', i === activeIndex);
@@ -290,10 +489,8 @@ function animateOrbit(now) {
   requestAnimationFrame(animateOrbit);
 }
 
-// Drag to spin & snap to nearest card
 stage.addEventListener('pointerdown', (e) => {
   isDragging = true;
-  startX = e.clientX;
   lastX = e.clientX;
   dragDistance = 0;
   velocity = 0;
@@ -314,9 +511,5 @@ window.addEventListener('pointerup', () => {
   const nearest = Math.round(-targetAngle / angleStep);
   goToIndex(nearest);
 });
-
-cycleNextBtn.addEventListener('click', () => goToIndex(activeIndex + 1));
-document.getElementById('orbit-prev').addEventListener('click', () => goToIndex(activeIndex - 1));
-document.getElementById('orbit-next').addEventListener('click', () => goToIndex(activeIndex + 1));
 
 requestAnimationFrame(animateOrbit);

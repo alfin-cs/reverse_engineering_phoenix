@@ -1,108 +1,271 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nexora — Store &amp; PC Builder</title>
+  <title>nexora — Store &amp; PC Builder</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;1,600;1,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600;1,700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body class="bg-black text-white antialiased">
 
-  <!-- ================= NAVBAR ================= -->
-  <header class="navbar-header">
-    <nav class="navbar">
-      <div class="nav-left">
-        <a href="#" class="brand-box">
-          <span class="brand-icon">N</span>
-          <span class="brand-name">Nexora</span>
+  <!-- ================= FULL TOP NAVIGATION BAR (BLACK) ================= -->
+  <header id="mainNavbarHeader" class="sticky top-0 z-50 w-full bg-black text-white transition-colors duration-200">
+    <nav class="w-full px-6 lg:px-10 h-16 flex items-center">
+
+      <!-- LEFT SIDE (~56% width so Search starts at the exact same spot) -->
+      <div class="flex items-center gap-8 lg:w-[56%] shrink-0">
+        <!-- Logo: Boxed 'N' + nexora -->
+        <a href="#top" onclick="resetNavbarFilters()" class="nexora-brand-link flex items-center gap-2.5 group shrink-0">
+          <span class="nav-logo-box relative overflow-hidden w-8 h-8 rounded-lg bg-white text-black font-extrabold text-lg flex items-center justify-center tracking-tighter transition-colors duration-200">
+            <span>N</span>
+            <span aria-hidden="true" class="nav-logo-slide-layer absolute inset-0 bg-[#5C83FF] text-white font-extrabold text-lg flex items-center justify-center tracking-tighter">
+              N
+            </span>
+          </span>
+          <span class="nav-wordmark text-white font-bold text-xl tracking-tight lowercase transition-colors duration-200">nexora</span>
         </a>
 
-        <ul class="nav-links">
-          <li class="dropdown" id="shop-dropdown-wrapper">
+        <!-- Desktop Menu Links -->
+        <ul class="nav-menu-list hidden lg:flex items-center gap-6 text-sm font-medium text-zinc-300 transition-colors duration-200">
+          <!-- Shop Dropdown -->
+          <li class="relative" id="shopDropdownContainer" onmouseleave="closeShopDropdown()">
             <button
+              id="shopMenuBtn"
               type="button"
-              class="nav-link dropdown-trigger"
-              id="shop-dropdown-btn"
+              onmouseenter="openShopDropdown()"
+              onclick="toggleShopDropdown()"
+              class="flex items-center gap-1 hover:opacity-75 transition py-2"
               aria-expanded="false"
             >
               <span>Shop</span>
-              <svg class="chevron" id="shop-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <svg class="w-4 h-4 text-zinc-400 transition-transform duration-200" id="shopChevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
               </svg>
             </button>
 
-            <div class="dropdown-menu hidden" id="shop-dropdown-menu">
-              <a href="#">Smartphones</a>
-              <a href="#">Prebuilt Gaming PCs</a>
-              <a href="#">Graphics Cards (GPUs)</a>
-              <a href="#">Laptops &amp; Ultrabooks</a>
-              <a href="#">Audio &amp; Wearables</a>
-              <a href="#">Monitors &amp; Peripherals</a>
+            <!-- White Dropdown Panel -->
+            <div
+              id="shopDropdownMenu"
+              class="hidden absolute left-0 mt-1 w-80 rounded-2xl bg-white border border-zinc-200 shadow-2xl p-3.5 text-sm text-zinc-900 z-50"
+            >
+              <div class="mb-2 px-3 pt-1 flex items-center">
+                <span class="inline-flex items-center justify-center rounded-xl bg-white text-zinc-500 font-semibold text-xs uppercase tracking-wider">
+                  CATEGORIES
+                </span>
+              </div>
+
+              <div class="space-y-1">
+                <!-- 1. Smartphones — Purple -->
+                <button
+                  type="button"
+                  onclick="selectCategory('Smartphones')"
+                  class="w-full flex items-start gap-3 px-3 py-2 rounded-xl hover:bg-zinc-100 text-zinc-900 hover:text-black transition text-left"
+                >
+                  <span class="w-7 h-7 mt-0.5 rounded-lg bg-purple-500/15 border border-purple-500/30 text-purple-600 flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <rect x="7" y="2.5" width="10" height="19" rx="2" />
+                      <line x1="11" y1="18.5" x2="13" y2="18.5" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                  <div>
+                    <div class="font-medium leading-snug">Smartphones</div>
+                    <p class="text-xs text-zinc-500 mt-0.5 leading-relaxed">Flagship cameras, titanium frames, all-day silicon.</p>
+                  </div>
+                </button>
+
+                <!-- 2. Laptops — Ocean Blue -->
+                <button
+                  type="button"
+                  onclick="selectCategory('Laptops')"
+                  class="w-full flex items-start gap-3 px-3 py-2 rounded-xl hover:bg-zinc-100 text-zinc-900 hover:text-black transition text-left"
+                >
+                  <span class="w-7 h-7 mt-0.5 rounded-lg bg-blue-600/15 border border-blue-500/30 text-blue-600 flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <rect x="4" y="5" width="16" height="11" rx="1.5" />
+                      <path d="M2.5 18.5h19" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                  <div>
+                    <div class="font-medium leading-snug">Laptops</div>
+                    <p class="text-xs text-zinc-500 mt-0.5 leading-relaxed">Workstation power that still fits in a backpack.</p>
+                  </div>
+                </button>
+
+                <!-- 3. Headphones — Orange -->
+                <button
+                  type="button"
+                  onclick="selectCategory('Audio')"
+                  class="w-full flex items-start gap-3 px-3 py-2 rounded-xl hover:bg-zinc-100 text-zinc-900 hover:text-black transition text-left"
+                >
+                  <span class="w-7 h-7 mt-0.5 rounded-lg bg-orange-500/15 border border-orange-500/30 text-orange-500 flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path d="M4 13v-1a8 8 0 0 1 16 0v1" />
+                      <rect x="3" y="13" width="4" height="6.5" rx="1.5" />
+                      <rect x="17" y="13" width="4" height="6.5" rx="1.5" />
+                    </svg>
+                  </span>
+                  <div>
+                    <div class="font-medium leading-snug">Headphones</div>
+                    <p class="text-xs text-zinc-500 mt-0.5 leading-relaxed">Quiet when you want it. Detail when you need it.</p>
+                  </div>
+                </button>
+
+                <!-- 4. Smartwatches — Green -->
+                <button
+                  type="button"
+                  onclick="selectCategory('Wearables')"
+                  class="w-full flex items-start gap-3 px-3 py-2 rounded-xl hover:bg-zinc-100 text-zinc-900 hover:text-black transition text-left"
+                >
+                  <span class="w-7 h-7 mt-0.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <rect x="7.5" y="6.5" width="9" height="11" rx="2.5" />
+                      <path d="M9.5 6.5V3.5h5v3M9.5 17.5v3h5v-3" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                  <div>
+                    <div class="font-medium leading-snug">Smartwatches</div>
+                    <p class="text-xs text-zinc-500 mt-0.5 leading-relaxed">Health sensors and notifications, on your wrist.</p>
+                  </div>
+                </button>
+
+                <!-- 5. Tablets — Red -->
+                <button
+                  type="button"
+                  onclick="selectCategory('Peripherals')"
+                  class="w-full flex items-start gap-3 px-3 py-2 rounded-xl hover:bg-zinc-100 text-zinc-900 hover:text-black transition text-left"
+                >
+                  <span class="w-7 h-7 mt-0.5 rounded-lg bg-red-500/15 border border-red-500/30 text-red-600 flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <rect x="5" y="3" width="14" height="18" rx="2" />
+                      <circle cx="12" cy="18" r="0.8" fill="currentColor" />
+                    </svg>
+                  </span>
+                  <div>
+                    <div class="font-medium leading-snug">Tablets</div>
+                    <p class="text-xs text-zinc-500 mt-0.5 leading-relaxed">A sketchbook, a studio and a second screen.</p>
+                  </div>
+                </button>
+
+                <!-- 6. Accessories — Light Neon Blue -->
+                <button
+                  type="button"
+                  onclick="selectCategory('PC Components')"
+                  class="w-full flex items-start gap-3 px-3 py-2 rounded-xl hover:bg-zinc-100 text-zinc-900 hover:text-black transition text-left"
+                >
+                  <span class="w-7 h-7 mt-0.5 rounded-lg bg-cyan-400/20 border border-cyan-400/40 text-cyan-500 flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path d="M13 2 4.5 13.5H12L11 22l8.5-11.5H12L13 2Z" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                  <div>
+                    <div class="font-medium leading-snug">Accessories</div>
+                    <p class="text-xs text-zinc-500 mt-0.5 leading-relaxed">Chargers, cables and everything in between.</p>
+                  </div>
+                </button>
+              </div>
             </div>
           </li>
 
-          <li><a href="#" class="nav-link">New in</a></li>
-          <li><a href="#" class="nav-link">PC Builder</a></li>
-          <li><a href="#" class="nav-link" id="nav-offers-link">Offers</a></li>
+          <li><button type="button" onclick="filterByTag('new')" class="hover:opacity-75 transition">New in</button></li>
+          <li><a href="#pc-builder-section" class="hover:opacity-75 transition">PC Builder</a></li>
+          <li><button type="button" onclick="filterByTag('offer')" id="nav-offers-link" class="hover:opacity-75 transition">Offers</button></li>
         </ul>
       </div>
 
-      <div class="nav-right">
-        <div class="search-wrapper">
-          <svg class="search-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <!-- RIGHT SIDE: Search anchored at left edge, icons & Sign In evenly spaced across the rest -->
+      <div class="flex-1 flex items-center justify-end lg:justify-between gap-4">
+        <!-- Oval Search Bar -->
+        <div class="relative hidden md:block w-64 xl:w-80">
+          <svg class="nav-search-icon w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none transition-colors duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <circle cx="11" cy="11" r="8" />
             <path stroke-linecap="round" d="m21 21-4.3-4.3" />
           </svg>
           <input
+            id="globalSearchInput"
             type="text"
-            class="search-input"
-            placeholder="Search parts, PCs..."
+            oninput="handleSearchInput(this.value)"
+            placeholder="Search devices, brands..."
+            class="w-full bg-zinc-900 text-sm text-white placeholder-zinc-400 pl-9 pr-8 py-1.5 rounded-full border border-zinc-800 focus:outline-none focus:border-zinc-500 transition-colors duration-200"
           />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            onclick="clearSearch()"
+            aria-label="Clear search"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:opacity-75 text-xs px-1 transition-colors duration-200"
+          >
+            ✕
+          </button>
         </div>
 
-        <div class="nav-actions">
-          <button type="button" class="icon-btn" aria-label="Wishlist">
-            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <!-- Evenly Spaced Right Actions (Heart, Shopping Bag, Oval Sign In) -->
+        <div class="flex items-center gap-5 sm:gap-7">
+          <button
+            type="button"
+            onclick="openDrawer('wishlist')"
+            aria-label="Wishlist"
+            class="nav-icon-btn relative p-2 text-zinc-300 hover:opacity-75 rounded-full transition-colors duration-200"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
             </svg>
+            <span
+              id="wishlistBadge"
+              class="hidden absolute -top-0.5 -right-0.5 min-w-[16px] h-[16px] px-1 rounded-full bg-white text-black text-[10px] font-bold flex items-center justify-center transition-colors duration-200"
+            >0</span>
           </button>
 
-          <button type="button" class="icon-btn" aria-label="Cart">
-            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
+          <button
+            type="button"
+            onclick="openDrawer('cart')"
+            aria-label="Shopping Bag"
+            class="nav-icon-btn relative p-2 text-zinc-300 hover:opacity-75 rounded-full transition-colors duration-200"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
             </svg>
+            <span
+              id="cartCountBadge"
+              class="absolute -top-0.5 -right-0.5 min-w-[16px] h-[16px] px-1 rounded-full bg-white text-black text-[10px] font-bold flex items-center justify-center transition-colors duration-200"
+            >0</span>
           </button>
 
-          <a href="#" class="signin-btn">Sign in</a>
-
-          <button type="button" class="icon-btn mobile-toggle" id="mobile-menu-btn" aria-label="Open menu">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
+          <button
+            id="navSignInBtn"
+            type="button"
+            onclick="openSignInModal()"
+            class="bg-white text-black text-sm font-semibold px-5 py-1.5 rounded-full hover:bg-zinc-200 transition-colors duration-200 shrink-0"
+          >
+            Sign in
           </button>
         </div>
       </div>
     </nav>
-
-    <div class="mobile-menu hidden" id="mobile-menu">
-      <input type="text" class="search-input mobile-search" placeholder="Search parts, PCs..." />
-      <a href="#">Shop</a>
-      <a href="#">New in</a>
-      <a href="#">PC Builder</a>
-      <a href="#">Offers</a>
-    </div>
   </header>
 
-  <!-- ================= HERO SECTION ================= -->
-  <main class="hero-section">
+  <!-- ================= HERO SECTION (BLACK) ================= -->
+  <main id="top" class="hero-section">
     <div class="hero-ambient-glow" id="hero-ambient-glow"></div>
 
     <div class="hero-container">
-      <!-- LEFT COLUMN: Hero Text + 8s Progress Bar & Category Sequence -->
-      <div class="hero-left">
+      <!-- LEFT COLUMN: Hero Text (fades on scroll) -->
+      <div class="hero-left" id="hero-scroll-text">
         <div class="hero-content-swap" id="hero-text-block">
           <div class="hero-eyebrow">
             <span class="eyebrow-index" id="hero-index">01 / 06</span>
@@ -129,59 +292,71 @@
             <a href="#" class="btn-secondary">Browse all 6 categories</a>
           </div>
         </div>
-
-        <!-- 8-Second Loading Bar Above Category Text (Matches Active Card Color) -->
-        <div class="hero-cycle-tracker" id="hero-cycle-tracker">
-          <div class="cycle-progress-track">
-            <div class="cycle-progress-fill" id="cycle-progress-fill"></div>
-          </div>
-
-          <div class="cycle-items-row">
-            <button type="button" class="cycle-item is-active" id="cycle-current-btn">
-              <span class="cycle-num" id="cycle-current-num">01</span>
-              <span class="cycle-name" id="cycle-current-name">smartphones</span>
-            </button>
-
-            <span class="cycle-connector"></span>
-
-            <button type="button" class="cycle-item" id="cycle-next-btn">
-              <span class="cycle-num" id="cycle-next-num">02</span>
-              <span class="cycle-name" id="cycle-next-name">custom rigs</span>
-            </button>
-          </div>
-        </div>
       </div>
 
       <!-- RIGHT COLUMN: Wide 3D Orbital Reel Carousel + Circle Track + Reflection -->
       <div class="hero-right" id="hero-right">
         <div class="orbital-stage" id="orbital-stage">
-          <!-- Color-varying circle path under the cards -->
-          <div class="orbital-track-circle" id="orbital-track-circle" aria-hidden="true"></div>
+          <svg class="orbital-ring-svg orbital-ring-back" viewBox="0 0 820 220" aria-hidden="true">
+            <path d="M 50,110 A 360,72 0 0,1 770,110" />
+          </svg>
 
           <div class="orbital-ring" id="orbital-ring">
             <!-- 6 Reel Cards injected & positioned in 3D by script.js -->
           </div>
 
-          <!-- Soft reflection glow under the circle -->
-          <div class="orbital-reflection-glow" id="orbital-reflection-glow" aria-hidden="true"></div>
-        </div>
+          <svg class="orbital-ring-svg orbital-ring-front" viewBox="0 0 820 220" aria-hidden="true">
+            <path d="M 770,110 A 360,72 0 0,1 50,110" />
+          </svg>
 
-        <div class="orbital-controls">
-          <button type="button" class="orbit-arrow" id="orbit-prev" aria-label="Previous category">
-            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
-          <span class="orbit-hint">Auto-cycles every 8s · Drag or click</span>
-          <button type="button" class="orbit-arrow" id="orbit-next" aria-label="Next category">
-            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
+          <div class="orbital-reflection-glow" id="orbital-reflection-glow" aria-hidden="true"></div>
         </div>
       </div>
     </div>
+
+    <!-- ALL 6 OPTIONS VISIBLE WITH 8s LOADING BAR ABOVE EACH -->
+    <div class="countdown-strip" id="countdown-strip"></div>
   </main>
+
+  <!-- ================= EVERYTHING AFTER HERO IS WHITE ================= -->
+  <div class="post-hero-white">
+    <!-- Two Rows of Slow Moving Text -->
+    <section class="perks-marquee-section" aria-label="Store guarantees">
+      <div class="marquee-row marquee-row--top">
+        <div class="marquee-track marquee-track--left" id="marquee-track-top"></div>
+      </div>
+
+      <div class="marquee-row marquee-row--bottom">
+        <div class="marquee-track marquee-track--right" id="marquee-track-bottom"></div>
+      </div>
+    </section>
+
+    <!-- 100px Spacer + Scroll-Highlight Paragraph + 4 Stats -->
+    <section class="manifesto-section" id="pc-builder-section" aria-label="Store overview">
+      <p class="scroll-highlight-copy" id="scroll-highlight-copy">
+        We carry fewer devices than a marketplace -- on purpose. Every one is sourced from the brand, checked against its serial , and shipped sealed with the full warranty. Less scrolling. More certainty
+      </p>
+
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-value">24</div>
+          <div class="stat-label">flagship devices in stock</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">6</div>
+          <div class="stat-label">Curated categories</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">24h</div>
+          <div class="stat-label">Dispatch window</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">7-day</div>
+          <div class="stat-label">Replacement guarantee</div>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <script src="script.js"></script>
 </body>
