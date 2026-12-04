@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexora Navbar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-black text-white">
+
+  <!-- Sticky Dark Navbar -->
+  <header class="sticky top-0 z-50 w-full bg-black border-b border-zinc-800/80">
+    <nav class="w-full px-6 lg:px-10 h-16 flex items-center">
+
+      <!-- LEFT SIDE (~56% width so Search starts at the exact same spot) -->
+      <div class="flex items-center gap-8 lg:w-[56%] shrink-0">
+        <!-- Logo: Boxed 'N' + Nexora -->
+        <a href="#" class="flex items-center gap-2.5 group shrink-0">
+          <span class="w-8 h-8 rounded-lg bg-white text-black font-extrabold text-lg flex items-center justify-center tracking-tighter group-hover:bg-zinc-200 transition">
+            N
+          </span>
+          <span class="text-white font-bold text-xl tracking-tight">Nexora</span>
+        </a>
+
+        <!-- Desktop Menu Links -->
+        <ul class="hidden lg:flex items-center gap-6 text-sm font-medium text-zinc-300">
+          <!-- Shop Dropdown -->
+          <li class="relative" id="shop-dropdown-wrapper">
+            <button
+              id="shop-dropdown-btn"
+              type="button"
+              class="flex items-center gap-1 hover:text-white transition py-2"
+              aria-expanded="false"
+            >
+              <span>Shop</span>
+              <svg class="w-4 h-4 text-zinc-400 transition-transform duration-200" id="shop-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            <!-- Dropdown Panel -->
+            <div
+              id="shop-dropdown-menu"
+              class="hidden absolute left-0 mt-2 w-56 rounded-xl bg-zinc-900 border border-zinc-800 shadow-2xl py-2 text-sm text-zinc-300"
+            >
+              <a href="#" class="block px-4 py-2 hover:bg-zinc-800 hover:text-white transition">Prebuilt Gaming PCs</a>
+              <a href="#" class="block px-4 py-2 hover:bg-zinc-800 hover:text-white transition">Graphics Cards (GPUs)</a>
+              <a href="#" class="block px-4 py-2 hover:bg-zinc-800 hover:text-white transition">Processors & Motherboards</a>
+              <a href="#" class="block px-4 py-2 hover:bg-zinc-800 hover:text-white transition">Monitors & Peripherals</a>
+            </div>
+          </li>
+
+          <li><a href="#" class="hover:text-white transition">New in</a></li>
+          <li><a href="#" class="hover:text-white transition">PC Builder</a></li>
+          <li><a href="#" class="hover:text-white transition">Offers</a></li>
+        </ul>
+      </div>
+
+      <!-- RIGHT SIDE: Search anchored at left edge, icons & Sign In evenly spaced across the rest -->
+      <div class="flex-1 flex items-center justify-end lg:justify-between gap-4">
+        <!-- Search Bar (starts right where the left 56% column ends) -->
+        <div class="relative hidden md:block w-64 xl:w-80">
+          <svg class="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8" />
+            <path stroke-linecap="round" d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            type="text"
+            placeholder="Search parts, PCs..."
+            class="w-full bg-zinc-900 text-sm text-white placeholder-zinc-400 pl-9 pr-3 py-1.5 rounded-lg border border-zinc-800 focus:outline-none focus:border-zinc-500 transition"
+          />
+        </div>
+
+        <!-- Evenly Spaced Right Actions (Heart, Cart, Sign In) -->
+        <div class="flex items-center gap-5 sm:gap-7">
+          <!-- Wishlist (Heart Icon) -->
+          <button aria-label="Wishlist" class="p-2 text-zinc-300 hover:text-white hover:bg-zinc-900 rounded-lg transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+            </svg>
+          </button>
+
+          <!-- Cart Icon -->
+          <button aria-label="Cart" class="p-2 text-zinc-300 hover:text-white hover:bg-zinc-900 rounded-lg transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
+            </svg>
+          </button>
+
+          <!-- Sign In Button -->
+          <a
+            href="#"
+            class="bg-white text-black text-sm font-semibold px-4 py-1.5 rounded-lg hover:bg-zinc-200 transition shrink-0"
+          >
+            Sign in
+          </a>
+
+          <!-- Mobile Menu Button -->
+          <button id="mobile-menu-btn" aria-label="Open menu" class="lg:hidden p-2 text-zinc-300 hover:text-white">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-zinc-950 border-t border-zinc-800 px-6 pt-3 pb-5 space-y-3">
+      <input
+        type="text"
+        placeholder="Search parts, PCs..."
+        class="w-full bg-zinc-900 text-sm text-white placeholder-zinc-400 px-3 py-2 rounded-lg border border-zinc-800 focus:outline-none"
+      />
+      <div class="flex flex-col space-y-2 text-sm font-medium text-zinc-300">
+        <a href="#" class="py-1.5 hover:text-white">Shop</a>
+        <a href="#" class="py-1.5 hover:text-white">New in</a>
+        <a href="#" class="py-1.5 hover:text-white">PC Builder</a>
+        <a href="#" class="py-1.5 hover:text-white">Offers</a>
+      </div>
+    </div>
+  </header>
+
+  <script>
+    const shopBtn = document.getElementById('shop-dropdown-btn');
+    const shopMenu = document.getElementById('shop-dropdown-menu');
+    const shopChevron = document.getElementById('shop-chevron');
+
+    shopBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isHidden = shopMenu.classList.toggle('hidden');
+      shopBtn.setAttribute('aria-expanded', String(!isHidden));
+      shopChevron.classList.toggle('rotate-180', !isHidden);
+    });
+
+    document.addEventListener('click', () => {
+      shopMenu.classList.add('hidden');
+      shopBtn.setAttribute('aria-expanded', 'false');
+      shopChevron.classList.remove('rotate-180');
+    });
+
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>
