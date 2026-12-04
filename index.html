@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nexora — Store &amp; PC Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;1,600;1,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -43,7 +46,7 @@
 
           <li><a href="#" class="nav-link">New in</a></li>
           <li><a href="#" class="nav-link">PC Builder</a></li>
-          <li><a href="#" class="nav-link">Offers</a></li>
+          <li><a href="#" class="nav-link" id="nav-offers-link">Offers</a></li>
         </ul>
       </div>
 
@@ -95,52 +98,81 @@
 
   <!-- ================= HERO SECTION ================= -->
   <main class="hero-section">
-    <div class="hero-ambient-glow"></div>
+    <div class="hero-ambient-glow" id="hero-ambient-glow"></div>
 
     <div class="hero-container">
-      <!-- LEFT COLUMN: Wireframe Content with Clean Hero Spacing -->
-      <div class="hero-left" id="hero-text-block">
-        <div class="hero-eyebrow">
-          <span class="eyebrow-index" id="hero-index">01 / 06</span>
-          <span class="eyebrow-line"></span>
-          <span class="eyebrow-category" id="hero-category">smartphones</span>
-        </div>
+      <!-- LEFT COLUMN: Hero Text + 8s Progress Bar & Category Sequence -->
+      <div class="hero-left">
+        <div class="hero-content-swap" id="hero-text-block">
+          <div class="hero-eyebrow">
+            <span class="eyebrow-index" id="hero-index">01 / 06</span>
+            <span class="eyebrow-line"></span>
+            <span class="eyebrow-category" id="hero-category">smartphones</span>
+          </div>
 
-        <h1 class="hero-title" id="hero-title">
-          pocket-sized<br />flagships
-        </h1>
+          <h1 class="hero-title" id="hero-title">
+            <span class="title-top title-top--featured" id="hero-title-top">pocket-sized</span>
+            <span class="title-bottom" id="hero-title-bottom">flagships</span>
+          </h1>
 
-        <p class="hero-subtitle" id="hero-subtitle">
-          Flagship cameras, titanium frames, all-day silicon
-        </p>
+          <p class="hero-subtitle" id="hero-subtitle">
+            Flagship cameras, titanium frames, all-day silicon
+          </p>
 
-        <div class="hero-cta-group">
-          <a href="#" class="btn-primary" id="hero-primary-btn">
-            <span>shop smartphones</span>
-            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
-            </svg>
-          </a>
-          <a href="#" class="btn-secondary">Browse all 6 categories</a>
-        </div>
-      </div>
-
-      <!-- RIGHT COLUMN: 3D Convex Orbital Reel Carousel (6 Cards) -->
-      <div class="hero-right">
-        <div class="orbital-stage" id="orbital-stage">
-          <div class="orbital-ring" id="orbital-ring">
-            <!-- 6 Reel Cards injected & positioned in 3D by script.js -->
+          <div class="hero-cta-group">
+            <a href="#" class="btn-primary" id="hero-primary-btn">
+              <span>shop smartphones</span>
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </a>
+            <a href="#" class="btn-secondary">Browse all 6 categories</a>
           </div>
         </div>
 
-        <!-- Subtle Orbit Controls -->
+        <!-- 8-Second Loading Bar Above Category Text (Matches Active Card Color) -->
+        <div class="hero-cycle-tracker" id="hero-cycle-tracker">
+          <div class="cycle-progress-track">
+            <div class="cycle-progress-fill" id="cycle-progress-fill"></div>
+          </div>
+
+          <div class="cycle-items-row">
+            <button type="button" class="cycle-item is-active" id="cycle-current-btn">
+              <span class="cycle-num" id="cycle-current-num">01</span>
+              <span class="cycle-name" id="cycle-current-name">smartphones</span>
+            </button>
+
+            <span class="cycle-connector"></span>
+
+            <button type="button" class="cycle-item" id="cycle-next-btn">
+              <span class="cycle-num" id="cycle-next-num">02</span>
+              <span class="cycle-name" id="cycle-next-name">custom rigs</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: Wide 3D Orbital Reel Carousel + Circle Track + Reflection -->
+      <div class="hero-right" id="hero-right">
+        <div class="orbital-stage" id="orbital-stage">
+          <!-- Color-varying circle path under the cards -->
+          <div class="orbital-track-circle" id="orbital-track-circle" aria-hidden="true"></div>
+
+          <div class="orbital-ring" id="orbital-ring">
+            <!-- 6 Reel Cards injected & positioned in 3D by script.js -->
+          </div>
+
+          <!-- Soft reflection glow under the circle -->
+          <div class="orbital-reflection-glow" id="orbital-reflection-glow" aria-hidden="true"></div>
+        </div>
+
         <div class="orbital-controls">
           <button type="button" class="orbit-arrow" id="orbit-prev" aria-label="Previous category">
             <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
             </svg>
           </button>
-          <span class="orbit-hint">Drag or spin to explore</span>
+          <span class="orbit-hint">Auto-cycles every 8s · Drag or click</span>
           <button type="button" class="orbit-arrow" id="orbit-next" aria-label="Next category">
             <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />

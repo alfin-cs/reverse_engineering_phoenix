@@ -1,3 +1,8 @@
+:root {
+  --active-color: #3b82f6;
+  --active-glow: rgba(59, 130, 246, 0.35);
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -17,7 +22,7 @@ body {
   top: 0;
   z-index: 50;
   width: 100%;
-  background-color: rgba(0, 0, 0, 0.9);
+  background-color: rgba(0, 0, 0, 0.92);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid #1f1f23;
 }
@@ -42,7 +47,6 @@ body {
   align-items: center;
   gap: 10px;
   padding: 4px 12px 4px 5px;
-  
   border-radius: 9px;
   text-decoration: none;
   color: #ffffff;
@@ -258,18 +262,19 @@ body {
   min-height: calc(100vh - 68px);
   display: flex;
   align-items: center;
-  padding: 48px 32px;
+  padding: 28px 32px;
   overflow: hidden;
 }
 
 .hero-ambient-glow {
   position: absolute;
-  right: 12%;
+  right: 16%;
   top: 50%;
   transform: translateY(-50%);
-  width: 520px;
-  height: 520px;
-  background: radial-gradient(circle, rgba(59, 130, 246, 0.14) 0%, rgba(168, 85, 247, 0.06) 45%, transparent 72%);
+  width: 640px;
+  height: 640px;
+  background: radial-gradient(circle, var(--active-glow) 0%, transparent 70%);
+  transition: background 0.6s ease;
   pointer-events: none;
   z-index: 0;
 }
@@ -278,24 +283,28 @@ body {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 1360px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 0.95fr 1.15fr;
+  display: flex;
   align-items: center;
-  gap: 48px;
+  justify-content: space-between;
+  gap: 24px;
 }
 
-/* LEFT HERO COPY (Proper Hero Spacing & Hierarchy) */
+/* LEFT HERO COPY */
 .hero-left {
+  flex: 0 0 34%;
+  max-width: 440px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding-left: 16px;
+  padding-left: 8px;
+}
+
+.hero-content-swap {
+  width: 100%;
   transition: opacity 0.22s ease, transform 0.22s ease;
 }
 
-.hero-left.fade-swap {
+.hero-content-swap.fade-swap {
   opacity: 0.35;
   transform: translateY(4px);
 }
@@ -309,7 +318,7 @@ body {
   letter-spacing: 0.08em;
   text-transform: lowercase;
   color: #a1a1aa;
-  margin-bottom: 22px;
+  margin-bottom: 18px;
 }
 
 .eyebrow-index {
@@ -325,28 +334,51 @@ body {
   background-color: #52525b;
 }
 
+/* H1: Bold top half + Cursive bottom half */
 .hero-title {
-  font-size: clamp(2.75rem, 4.6vw, 4.35rem);
-  font-weight: 700;
-  line-height: 1.06;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+
+.title-top {
+  font-size: clamp(2.35rem, 3.4vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.02;
   letter-spacing: -0.035em;
   color: #ffffff;
-  margin-bottom: 22px;
+}
+
+/* Larger top-half font size for item 1 */
+.title-top.title-top--featured {
+  font-size: clamp(2.95rem, 4.4vw, 4.45rem);
+}
+
+.title-bottom {
+  font-family: "Dancing Script", "Playfair Display", cursive;
+  font-size: clamp(2.6rem, 3.9vw, 3.85rem);
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.12;
+  letter-spacing: 0.01em;
+  color: #e4e4e7;
+  margin-top: 2px;
 }
 
 .hero-subtitle {
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1.6;
   color: #a1a1aa;
-  max-width: 440px;
-  margin-bottom: 36px;
+  max-width: 400px;
+  margin-bottom: 28px;
 }
 
 .hero-cta-group {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
 }
 
 .btn-primary {
@@ -355,10 +387,10 @@ body {
   gap: 10px;
   background-color: #ffffff;
   color: #000000;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   text-decoration: none;
-  padding: 14px 26px;
+  padding: 13px 22px;
   border-radius: 10px;
   transition: transform 0.18s ease, background-color 0.18s ease;
 }
@@ -377,7 +409,7 @@ body {
   font-size: 14px;
   font-weight: 500;
   text-decoration: none;
-  padding: 14px 22px;
+  padding: 13px 20px;
   border: 1px solid #3f3f46;
   border-radius: 10px;
   transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
@@ -389,8 +421,77 @@ body {
   color: #ffffff;
 }
 
-/* RIGHT HERO: 3D ORBITAL REEL CAROUSEL (CONVEX CURVE) */
+/* 8-SECOND LOADING BAR ABOVE CATEGORY TEXT */
+.hero-cycle-tracker {
+  width: 100%;
+  max-width: 340px;
+  margin-top: 34px;
+}
+
+.cycle-progress-track {
+  width: 100%;
+  height: 3px;
+  background-color: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.cycle-progress-fill {
+  width: 0%;
+  height: 100%;
+  background-color: var(--active-color);
+  box-shadow: 0 0 12px var(--active-color);
+  border-radius: 999px;
+  transition: background-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.cycle-items-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cycle-item {
+  background: none;
+  border: none;
+  color: #71717a;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 0;
+  transition: color 0.2s ease;
+}
+
+.cycle-item:hover,
+.cycle-item.is-active {
+  color: #ffffff;
+}
+
+.cycle-num {
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.cycle-name {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.cycle-connector {
+  flex: 1;
+  height: 1px;
+  background-color: #27272a;
+}
+
+/* RIGHT HERO: WIDE 3D ORBITAL REEL CAROUSEL */
 .hero-right {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -401,74 +502,121 @@ body {
 .orbital-stage {
   position: relative;
   width: 100%;
-  height: 490px;
-  perspective: 1150px;
+  height: 560px;
+  perspective: 950px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: grab;
-  /* Soft edge mask so back cards fade into the black void cleanly */
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 16%, black 84%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0%, black 16%, black 84%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
 }
 
 .orbital-stage:active {
   cursor: grabbing;
 }
 
+/* Color-varying circle path underneath the cards */
+.orbital-track-circle {
+  position: absolute;
+  bottom: 42px;
+  left: 50%;
+  transform: translateX(-50%) rotateX(74deg);
+  width: 680px;
+  height: 680px;
+  border-radius: 50%;
+  border: 2px solid var(--active-color);
+  background: radial-gradient(
+    circle,
+    var(--active-glow) 0%,
+    rgba(255, 255, 255, 0.03) 48%,
+    transparent 72%
+  );
+  box-shadow:
+    0 0 45px var(--active-glow),
+    inset 0 0 45px var(--active-glow);
+  transition: border-color 0.5s ease, background 0.5s ease, box-shadow 0.5s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Soft light reflection glow beneath the circle */
+.orbital-reflection-glow {
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 560px;
+  height: 90px;
+  background: radial-gradient(ellipse at center, var(--active-glow) 0%, transparent 72%);
+  filter: blur(16px);
+  opacity: 0.65;
+  transition: background 0.5s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
 .orbital-ring {
   position: relative;
-  width: 245px;
-  height: 435px; /* 9:16 Instagram Reel aspect ratio */
+  z-index: 2;
+  width: 292px;
+  height: 415px;
   transform-style: preserve-3d;
 }
 
 .reel-card {
   position: absolute;
   inset: 0;
-  width: 245px;
-  height: 435px;
-  border-radius: 20px;
-  overflow: hidden;
+  width: 292px;
+  height: 415px;
+  border-radius: 22px;
   border: 1px solid rgba(255, 255, 255, 0.18);
   background-color: #111114;
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.85);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.88);
+  /* Downward reflection beneath each card & circle */
+  -webkit-box-reflect: below 8px linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.05) 38%,
+    transparent 68%
+  );
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
   will-change: transform, opacity;
 }
 
 .reel-card.is-active {
-  border-color: rgba(255, 255, 255, 0.55);
-  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.95), 0 0 32px rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.62);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.95), 0 0 34px var(--active-glow);
 }
 
-/* Visual artwork inside each Reel card */
+.reel-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 21px;
+  overflow: hidden;
+}
+
 .reel-visual {
   position: absolute;
   inset: 0;
   background-size: cover;
   background-position: center;
-  transition: transform 0.4s ease;
 }
 
-.reel-card.is-active:hover .reel-visual {
-  transform: scale(1.04);
-}
-
-/* Glass gradient overlay matching Image 2 & 3 */
 .reel-overlay {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     to top,
-    rgba(0, 0, 0, 0.88) 0%,
-    rgba(0, 0, 0, 0.2) 45%,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.2) 48%,
     rgba(0, 0, 0, 0.35) 100%
   );
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 18px;
+  padding: 20px;
 }
 
 .reel-top-tag {
@@ -477,7 +625,7 @@ body {
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 5px 10px;
+  padding: 5px 11px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.12);
   backdrop-filter: blur(8px);
@@ -493,7 +641,7 @@ body {
 }
 
 .reel-label {
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 600;
   color: #ffffff;
   letter-spacing: -0.01em;
@@ -506,9 +654,8 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Controls below carousel */
 .orbital-controls {
-  margin-top: 14px;
+  margin-top: 22px;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -542,21 +689,32 @@ body {
 }
 
 /* ================= RESPONSIVE ================= */
-@media (max-width: 1024px) {
+@media (max-width: 1100px) {
   .search-wrapper {
     width: 240px;
   }
   .hero-container {
-    grid-template-columns: 1fr;
-    gap: 56px;
+    flex-direction: column;
+    gap: 48px;
   }
   .hero-left {
+    flex: none;
+    max-width: 560px;
     padding-left: 0;
     align-items: center;
     text-align: center;
   }
+  .hero-title {
+    align-items: center;
+  }
   .hero-cta-group {
     justify-content: center;
+  }
+  .hero-cycle-tracker {
+    align-items: center;
+  }
+  .hero-right {
+    width: 100%;
   }
 }
 
@@ -572,11 +730,15 @@ body {
     display: flex;
   }
   .orbital-stage {
-    height: 430px;
+    height: 490px;
+  }
+  .orbital-track-circle {
+    width: 440px;
+    height: 440px;
   }
   .orbital-ring,
   .reel-card {
-    width: 210px;
-    height: 372px;
+    width: 228px;
+    height: 340px;
   }
 }
